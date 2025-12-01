@@ -23,3 +23,15 @@ def get_relevant_data(user_question):
     print("Retrieved Data:", retrieved)
     return retrieved
 
+def chatbot_view(request):
+    if request.method == "GET":
+        user_question = request.GET.get("question")
+        if not user_question:
+            return JsonResponse({"error": "No question provided"}, status=400)
+        
+        retrieved_data = get_relevant_data(user_question)
+        answer = get_ai_response(user_question, retrieved_data)
+        return JsonResponse({"answer": answer or "No answer generated."})  # Fallback for empty responses
+
+def chat_page_view(request):
+    return render(request, 'chat.html')
